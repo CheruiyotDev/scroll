@@ -50,11 +50,23 @@ scrollLinks.forEach((link) => {
     e.preventDefault();
     // navigate to specific spots
     const id = e.currentTarget.getAttribute('href').slice(1);
-    const element = document.getElementById('id');
-    let position = element.offsetTop;
+    const element = document.getElementById(id);
+    // calculate the heights
+    const navHeight = navbar.getBoundingClientRect().height;
+    const containerHeight = linksContainer.getBoundingClientRect().height;
+    const fixedNav = navbar.classList.contains('fixed-nav');
+    console.log(navHeight);
+    let position = element.offsetTop - navHeight;
+    if (!fixedNav) {
+      position = position - navHeight;
+    }
+    if (navHeight > 82) {
+      position = position + containerHeight;
+    }
     window.scrollTo({
       left: 0,
-      top: 100,
+      top: position,
     });
+    linksContainer.style.height = 0;
   });
 });
